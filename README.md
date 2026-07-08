@@ -1,4 +1,5 @@
 # Hotel Food Booking System
+<<<<<<< HEAD
 
 ## Technologies Used
 - Symfony 5.4
@@ -27,3 +28,5 @@ php bin/console doctrine:database:create
 php bin/console doctrine:migrations:migrate
 symfony serve
 ```
+=======
+>>>>>>> e0d1c1d (Add README)
