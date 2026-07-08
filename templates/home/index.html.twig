@@ -1,0 +1,596 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Home{% endblock %}
+
+{% block body %}
+
+<style>
+/* Refined Brand Design Tokens - Completely No Black */
+:root {
+    --app-coral: #ff6f61;           /* Vibrant Coral / Warm Orange Accent */
+    --app-coral-hover: #e55b4f;     /* Darker Coral for Hover */
+    --app-coral-light: #fff0ee;     /* Soft Pastel Coral Tint */
+    --app-teal: #006d77;            /* Deep Premium Teal (Replaces Black/Dark Gray) */
+    --app-teal-hover: #004d54;      /* Deep Teal Hover State */
+    --app-muted: #6b8c96;           /* Soft Balanced Slate Muted Text */
+    --app-border: #e2ece9;          /* Crisp Light Teal-Gray Border */
+    --app-rating-green: #2a9d8f;    /* Fresh Clean Mint Green for Ratings */
+    --app-body-bg: #f4f7f6;         /* Bright, Airy Off-White Background */
+    --app-card-bg: #ffffff;         /* Pure White Card Background */
+}
+
+body {
+    background-color: var(--app-body-bg) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    color: var(--app-teal);
+}
+
+/* Hero Canvas Section */
+.hero {
+    background: var(--app-teal) !important;
+    color: #fff !important;
+    padding: 50px 40px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 30px rgba(0, 109, 119, 0.1) !important;
+    margin-bottom: 40px !important;
+}
+
+.hero h1 {
+    font-size: 2.6rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px;
+}
+
+.hero p {
+    font-size: 1.15rem !important;
+    color: #bee3db !important; /* Soft light teal-white text */
+    font-weight: 400;
+    opacity: 1 !important;
+}
+
+/* Navigation & Action Buttons */
+.hero .btn-light {
+    background-color: var(--app-coral) !important;
+    border-color: var(--app-coral) !important;
+    color: #fff !important;
+    border-radius: 6px !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 12px 24px !important;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px rgba(255, 111, 97, 0.3) !important;
+}
+
+.hero .btn-light:hover {
+    background-color: var(--app-coral-hover) !important;
+    border-color: var(--app-coral-hover) !important;
+}
+
+.hero .badge.bg-danger {
+    background-color: #fff !important;
+    color: var(--app-coral) !important;
+    font-weight: 800 !important;
+    margin-left: 6px;
+    border-radius: 4px;
+}
+
+/* Crisp Clean Search Input Box */
+.search-box {
+    border-radius: 8px !important;
+    padding: 14px 24px !important;
+    border: 1px solid var(--app-border) !important;
+    box-shadow: 0 4px 16px rgba(0, 109, 119, 0.03) !important;
+    font-size: 1.05rem !important;
+    font-weight: 500;
+    color: var(--app-teal) !important;
+    transition: all 0.2s ease;
+}
+
+.search-box:focus {
+    border-color: var(--app-coral) !important;
+    box-shadow: 0 4px 20px rgba(255, 111, 97, 0.15) !important;
+    outline: none !important;
+}
+
+/* Dynamic Filter Pills */
+.mb-4 .btn {
+    border-radius: 20px !important;
+    padding: 8px 20px !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    margin-right: 12px !important;
+    margin-bottom: 12px !important;
+    transition: all 0.2s ease !important;
+    box-shadow: none !important;
+}
+
+.btn-dark {
+    background-color: var(--app-teal) !important;
+    border-color: var(--app-teal) !important;
+    color: #fff !important;
+}
+.btn-dark:hover {
+    background-color: var(--app-teal-hover) !important;
+    border-color: var(--app-teal-hover) !important;
+    color: #fff !important;
+}
+
+.btn-outline-danger {
+    color: var(--app-teal) !important;
+    border-color: var(--app-border) !important;
+    background: var(--app-card-bg) !important;
+}
+.btn-outline-danger:hover { border-color: #ff4d4d !important; background: #fff5f5 !important; }
+
+.btn-outline-warning {
+    color: var(--app-teal) !important;
+    border-color: var(--app-border) !important;
+    background: var(--app-card-bg) !important;
+}
+.btn-outline-warning:hover { border-color: #ffb100 !important; background: #fffdf0 !important; }
+
+.btn-outline-primary {
+    color: var(--app-teal) !important;
+    border-color: var(--app-border) !important;
+    background: var(--app-card-bg) !important;
+}
+.btn-outline-primary:hover { border-color: #3b82f6 !important; background: #eff6ff !important; }
+
+.btn-outline-success {
+    color: var(--app-teal) !important;
+    border-color: var(--app-border) !important;
+    background: var(--app-card-bg) !important;
+}
+.btn-outline-success:hover { border-color: #10b981 !important; background: #ecfdf5 !important; }
+
+/* Hotel Card Containers */
+.hotel-card {
+    border: none !important;
+    border-radius: 12px !important;
+    background: var(--app-card-bg) !important;
+    box-shadow: 0 6px 24px rgba(0, 109, 119, 0.04) !important;
+    margin-bottom: 40px !important;
+    overflow: hidden !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.hotel-card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 12px 32px rgba(0, 109, 119, 0.08) !important;
+}
+
+.hotel-card h3 {
+    color: var(--app-teal) !important;
+    font-weight: 700 !important;
+    font-size: 1.5rem !important;
+    margin-bottom: 4px !important;
+}
+
+.hotel-card .text-muted {
+    color: var(--app-muted) !important;
+    font-size: 0.9rem !important;
+}
+
+/* Green Rating Badge */
+.rating {
+    background-color: var(--app-rating-green) !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    font-size: 0.85rem !important;
+    padding: 5px 10px !important;
+    border-radius: 6px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    height: fit-content !important;
+}
+
+.hotel-card hr {
+    border-top: 1px dashed var(--app-border) !important;
+    opacity: 1 !important;
+    margin: 25px 0 !important;
+}
+
+/* Food Items Listing Row Minimal Layout */
+.food-card {
+    border: none !important;
+    border-bottom: 1px solid var(--app-border) !important; 
+    border-radius: 0px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.food-card .card-body {
+    padding: 24px 0px !important;
+}
+
+.food-name {
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    color: var(--app-teal) !important;
+    margin-bottom: 4px !important;
+}
+
+.price {
+    color: var(--app-teal) !important;
+    font-size: 1.05rem !important;
+    font-weight: 600 !important;
+    margin-bottom: 8px !important;
+}
+
+.food-card .text-muted {
+    color: var(--app-muted) !important;
+    font-size: 0.88rem !important;
+    line-height: 1.4 !important;
+}
+
+/* Clean Food Images */
+.food-img {
+    width: 110px !important;
+    height: 110px !important;
+    border-radius: 8px !important;
+    object-fit: cover !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+}
+
+/* Hide fallback HR tags inside food item flex nodes */
+.food-card hr {
+    display: none !important; 
+}
+
+/* Interactive Floating Quantity Adjuster Controls */
+.justify-content-end.align-items-center {
+    margin-top: -24px !important;
+    position: relative !important;
+    z-index: 10;
+    float: right;
+    width: 110px;
+    background: var(--app-card-bg);
+    border-radius: 6px;
+    border: 1px solid var(--app-border);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    padding: 3px !important;
+}
+
+.btn-qty {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 4px !important;
+    font-weight: 800 !important;
+    font-size: 1.1rem !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: var(--app-card-bg) !important;
+    border: none !important;
+    color: var(--app-coral) !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-qty:hover {
+    background-color: var(--app-coral-light) !important;
+}
+
+.btn-success.btn-qty {
+    color: var(--app-rating-green) !important;
+}
+.btn-success.btn-qty:hover {
+    background-color: #eefdf7 !important;
+}
+
+/* Numeric Input Tunnels inside Counter Box */
+.justify-content-end.align-items-center .form-control {
+    width: 35px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    color: var(--app-coral) !important;
+    background: var(--app-card-bg) !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Footer Element Structuring - Custom Deep Teal Theme */
+footer {
+    background-color: var(--app-teal) !important;
+    color: #fff !important;
+    font-size: 0.9rem !important;
+}
+
+footer h4, footer h5 {
+    font-weight: 700 !important;
+    letter-spacing: -0.3px;
+    color: #fff !important;
+    margin-bottom: 20px !important;
+}
+
+footer p, footer a {
+    color: #bee3db !important;
+    transition: color 0.2s ease !important;
+}
+
+footer a:hover {
+    color: var(--app-coral) !important;
+}
+
+footer hr {
+    border-top: 1px solid var(--app-teal-hover) !important;
+    opacity: 1 !important;
+    margin: 40px 0 20px 0 !important;
+}
+
+footer .text-center {
+    color: #83c5be !important;
+    font-size: 0.8rem !important;
+}
+
+/* Responsive Viewports Adjustments */
+@media(max-width:768px){
+    .hero {
+        padding: 30px 20px !important;
+        text-align: left !important;
+    }
+    .hero .text-end {
+        text-align: left !important;
+        margin-top: 20px;
+    }
+    .food-img {
+        width: 85px !important;
+        height: 85px !important;
+    }
+    .justify-content-end.align-items-center {
+        width: 85px;
+        margin-top: -18px !important;
+    }
+}
+</style>
+
+<div class="container py-4">
+
+    <div class="hero">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold">🍽 Discover Amazing Food</h1>
+                <p class="lead">Order delicious food from the best restaurants near you.</p>
+            </div>
+            <div class="col-lg-4 text-end">
+                <a href="/cart" class="btn btn-light btn-lg">
+                    🛒 Cart <span id="cartCount" class="badge bg-danger">0</span>
+                </a> 
+                <a href="{{ path('app_logout') }}" class="btn btn-danger">
+                    Logout
+               </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-lg-8 mx-auto">
+            <input type="text" id="searchFood" class="form-control form-control-lg search-box" placeholder="Search Foods..." onkeyup="searchFood()">
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <button class="btn btn-dark rounded-pill me-2" onclick="filterCategory('All')">All</button>
+        <button class="btn btn-outline-danger rounded-pill me-2" onclick="filterCategory('Chicken')">🍗 Chicken</button>
+        <button class="btn btn-outline-warning rounded-pill me-2" onclick="filterCategory('Burger')">🍔 Burger</button>
+        <button class="btn btn-outline-primary rounded-pill me-2" onclick="filterCategory('Pizza')">🍕 Pizza</button>
+        <button class="btn btn-outline-success rounded-pill" onclick="filterCategory('Drinks')">🥤 Drinks</button>
+    </div>
+
+    {% for hotel in hotels %}
+    <div class="card hotel-card">
+        <div class="row g-0">
+            <div class="col-md-4">
+                <img src="{{ asset(hotel.image) }}" class="img-fluid" alt="{{ hotel.name }}" style="height:320px;width:100%;object-fit:cover;">
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3>{{ hotel.name }}</h3>
+                            <p class="text-muted">📍 {{ hotel.address }}</p>
+
+                            {% if is_granted('ROLE_ADMIN') %}
+<a href="{{ path('app_admin_food_new') }}"
+   class="btn btn-success btn-sm mt-2">
+    ➕ Add Food
+</a>
+{% endif %}
+                        </div>
+                        <span class="rating">⭐ {{ hotel.rating }}</span>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row">
+                        {% for food in hotel.foods %}
+                        <div class="col-lg-6 mb-3 food-item" data-category="{{ food.category }}">
+                            <div class="card food-card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h5 class="food-name">{{ food.name }}</h5>
+                                            <div class="price">₹{{ food.price }}</div>
+                                            <p class="text-muted mt-2">{{ food.description }}</p>
+                                        </div>
+                                        <div>
+                                            <img src="{{ asset(food.image) }}" class="food-img" alt="{{ food.name }}">
+                                        </div>
+                                    </div>
+                                    
+                                    <hr>
+                                    
+                                    <div class="d-flex justify-content-end align-items-center">
+                                        <button type="button" class="btn btn-outline-danger btn-qty" onclick="decreaseQuantity({{ food.id }})">-</button>
+                                        <input id="qty{{ food.id }}" value="0" readonly class="form-control mx-2 text-center" style="width:60px;">
+                                        <button type="button" class="btn btn-success btn-qty" onclick="increaseQuantity({{ food.id }})">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="col-12">
+                            <div class="alert alert-warning">No Foods Available</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-warning text-center">No Hotels Available</div>
+    {% endfor %}
+
+</div>
+
+<footer class="mt-5">
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-md-4">
+                <h4>🍽 Hotel Food Booking</h4>
+                 <div>
+
+        {% if is_granted('ROLE_ADMIN') %}
+            <a href="/admin/dashboard" class="btn btn-dark">
+                Admin Dashboard
+            </a>
+        {% endif %}
+
+    </div>
+                <p>Fresh Food • Fast Delivery • Best Restaurants</p>
+            </div>
+            <div class="col-md-4">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="/home" class="text-decoration-none">Home</a></li>
+                    <li><a href="/cart" class="text-decoration-none">Cart</a></li>
+                    <li><a href="/orders" class="text-decoration-none">Orders</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>Contact</h5>
+                <p>📧 support@foodbooking.com</p>
+                <p>📞 +91 9876543210</p>
+            </div>
+        </div>
+        <hr>
+        <div class="text-center">
+            © 2026 Hotel Food Booking | All Rights Reserved
+        </div>
+    </div>
+</footer>
+
+<script>
+let quantities = {};
+
+document.addEventListener("DOMContentLoaded", function () {
+    loadCartCount();
+});
+
+function loadCartCount() {
+   fetch("/api/cart/{{ app.user.id }}")
+    .then(response => response.json())
+    .then(data => {
+        if(data.count !== undefined) {
+            document.getElementById("cartCount").innerText = data.count;
+        }
+    })
+    .catch(error => console.log(error));
+}
+
+function addToCart(foodId) {
+    fetch("/api/cart",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body: JSON.stringify({
+        user_id: {{ app.user.id }},
+        food_id: foodId
+})
+    })
+    .then(response=>response.json())
+    .then(data=>{
+        if(data.status=="success") {
+            loadCartCount();
+            showToast("✅ Added to Cart");
+        } else {
+            showToast(data.message);
+        }
+    })
+    .catch(error=>console.log(error));
+}
+
+function increaseQuantity(foodId) {
+    if(!quantities[foodId]) {
+        quantities[foodId]=0;
+    }
+    quantities[foodId]++;
+    document.getElementById("qty"+foodId).value=quantities[foodId];
+    addToCart(foodId);
+}
+
+function decreaseQuantity(foodId) {
+    if(!quantities[foodId]) {
+        quantities[foodId]=0;
+    }
+    if(quantities[foodId]>0) {
+        quantities[foodId]--;
+        document.getElementById("qty"+foodId).value=quantities[foodId];
+    }
+}
+
+function searchFood() {
+    let value = document.getElementById("searchFood").value.toLowerCase();
+    let foods = document.querySelectorAll(".food-item");
+
+    foods.forEach(food=>{
+        let foodName = food.querySelector(".food-name").innerText.toLowerCase();
+        if(foodName.includes(value)) {
+            food.style.display="";
+        } else {
+            food.style.display="none";
+        }
+    });
+}
+
+function filterCategory(category) {
+    let foods = document.querySelectorAll(".food-item");
+
+    foods.forEach(food=>{
+        let current = food.dataset.category;
+        if(category==="All" || current===category) {
+            food.style.display="";
+        } else {
+            food.style.display="none";
+        }
+    });
+}
+
+function showToast(message) {
+    let toast = document.createElement("div");
+    toast.className = "toast align-items-center text-white bg-success border-0 position-fixed bottom-0 end-0 m-4";
+    toast.style.zIndex = "9999";
+    
+    toast.innerHTML = `
+    <div class="d-flex">
+        <div class="toast-body">${message}</div>
+        <button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+    `;
+
+    document.body.appendChild(toast);
+    let bsToast = new bootstrap.Toast(toast);
+    bsToast.show();
+
+    toast.addEventListener("hidden.bs.toast", function(){
+        toast.remove();
+    });
+}
+</script>
+{% endblock %}

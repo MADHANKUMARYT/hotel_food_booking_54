@@ -1,0 +1,515 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register - Hotel Food Booking{% endblock %}
+
+{% block body %}
+
+<style>
+/* Swiggy Brand Design Tokens */
+:root {
+    --swiggy-orange: #fc8019;
+    --swiggy-dark: #282c3f;
+    --swiggy-muted: #686b78;
+    --swiggy-border: #d4d5d9;
+    --swiggy-bg: #fff;
+    --swiggy-body-bg: #e9ecee;
+}
+
+body {
+    background: var(--swiggy-body-bg) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    min-height: 100vh;
+}
+
+/* Swiggy High-Contrast Registration Card Layout */
+.register-card {
+    border: none !important;
+    border-radius: 4px !important; /* Crisp minimal Swiggy edges */
+    overflow: hidden !important;
+    box-shadow: 0 15px 40px rgba(40, 44, 63, 0.12) !important;
+    margin-top: 60px !important;
+    background: var(--swiggy-bg);
+}
+
+/* Swiggy Left Sidebar Aesthetic */
+.left-side {
+    background: var(--swiggy-dark) !important; /* Swiggy deep slate brand flavor */
+    color: #fff !important;
+    padding: 50px 40px !important;
+    height: 100%;
+    position: relative;
+}
+
+.left-side h2 {
+    font-weight: 800 !important;
+    letter-spacing: -0.5px;
+    font-size: 2rem;
+}
+
+/* Accent element below brand title */
+.left-side h2::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    background-color: var(--swiggy-orange);
+    margin-top: 15px;
+}
+
+.left-side p {
+    color: #a9abb2 !important;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Right Side - Form Wrapper */
+.card-body {
+    background: var(--swiggy-bg) !important;
+}
+
+.card-body h3 {
+    color: var(--swiggy-dark) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.5px;
+    text-align: left !important; /* Left alignment matching Swiggy login drawers */
+}
+
+/* Swiggy Minimal Form Labels */
+.card-body label {
+    display: block;
+    font-size: 0.75rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600 !important;
+    color: var(--swiggy-muted) !important;
+    margin-bottom: 0.4rem !important;
+}
+
+/* Swiggy Sleek Inputs */
+.form-control {
+    border-radius: 2px !important; /* Sharp, premium radius */
+    border: 1px solid var(--swiggy-border) !important;
+    padding: 11px 16px !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    color: var(--swiggy-dark) !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.form-control:focus {
+    border-color: var(--swiggy-orange) !important;
+    box-shadow: 0 2px 8px rgba(252, 128, 25, 0.12) !important;
+}
+
+/* Custom Password Input Group Layout Adjustments */
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+}
+
+.input-group .form-control {
+    flex: 1 1 auto;
+    width: 1%;
+}
+
+/* Flat Premium Password Toggle Button */
+.input-group .btn-outline-secondary {
+    background: #fff !important;
+    border: 1px solid var(--swiggy-border) !important;
+    border-left: none !important;
+    border-radius: 0 2px 2px 0 !important;
+    color: var(--swiggy-muted) !important;
+    padding: 0 16px !important;
+    font-size: 1.1rem;
+    transition: all 0.2s ease;
+}
+
+.input-group .btn-outline-secondary:hover {
+    color: var(--swiggy-orange) !important;
+}
+
+/* Swiggy Signature High-Contrast CTA Button */
+.btn-register {
+    background-color: var(--swiggy-orange) !important;
+    border-color: var(--swiggy-orange) !important;
+    color: #fff !important;
+    border-radius: 2px !important;
+    padding: 14px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+    font-size: 0.95rem !important;
+    cursor: pointer;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1) !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+.btn-register:hover {
+    background-color: #e26e10 !important;
+    border-color: #e26e10 !important;
+    box-shadow: 0 4px 12px 0 rgba(252, 128, 25, 0.25) !important;
+}
+
+/* Message Box Alert Styling */
+#messageBox {
+    border-radius: 2px !important;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    padding: 12px 16px !important;
+    margin-bottom: 1.5rem !important;
+}
+
+.alert-success {
+    background: #f6fff8 !important;
+    border: 1px solid #c7f9cc !important;
+    color: #1b4332 !important;
+}
+
+.alert-danger {
+    background-color: #fff5f5 !important;
+    border: 1px solid #fed7d7 !important;
+    color: #cd1c1c !important;
+}
+
+/* Already have an account footer action link */
+.text-center.mt-4 {
+    color: var(--swiggy-muted) !important;
+    font-size: 0.9rem;
+}
+
+.login-link {
+    color: var(--swiggy-orange) !important;
+    text-decoration: none !important;
+    font-weight: 700 !important;
+    margin-left: 4px;
+}
+
+.login-link:hover {
+    text-decoration: underline !important;
+}
+</style>
+
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-10">
+
+            <div class="card register-card">
+
+                <div class="row g-0">
+
+                    <div class="col-md-5">
+
+                        <div class="left-side d-flex flex-column justify-content-center">
+
+                            <h2>Hotel Food Booking</h2>
+
+                            <p class="mt-3">
+                                Create your account and order food from your favourite hotels.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-7">
+
+                        <div class="card-body p-5">
+
+                            <h3 class="mb-4 text-center">
+                                Create Account
+                            </h3>
+
+                            <div id="messageBox" class="alert"></div>
+
+                            <form id="registerForm">
+
+                                <div class="mb-3">
+                                    <label>Full Name</label>
+                                    <input
+                                        type="text"
+                                        id="name"
+                                        class="form-control"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="mb-3">
+                                    <label>Email</label>
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        class="form-control"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="mb-3">
+                                    <label>Address</label>
+                                    <input
+                                        type="text"
+                                        id="address"
+                                        class="form-control"
+                                        required
+                                    >
+                                </div> 
+
+                                <div class="mb-3">
+                                    <label>Phone Number</label>
+                                    <input
+                                        type="text"
+                                        id="phone"
+                                        class="form-control"
+                                        placeholder="Enter phone number"
+                                        required
+                                    >
+                                </div>
+
+<div class="mb-3">
+    <label>Password</label>
+
+    <div class="input-group">
+
+        <input
+            type="password"
+            id="password"
+            class="form-control"
+            required>
+
+        <button
+            type="button"
+            class="btn btn-outline-secondary"
+            onclick="togglePassword()">
+            👁
+        </button>
+
+    </div>
+</div> 
+
+<div class="mb-3">
+
+<!--
+<button type="button" class="btn btn-warning" onclick="sendOTP()">
+    Generate OTP
+</button>
+-->
+
+</div>
+
+<!--
+<div class="mb-3">
+
+    <label>OTP</label>
+
+    <input
+        type="text"
+        id="otp"
+        class="form-control"
+        placeholder="Enter OTP">
+
+</div>
+-->
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary btn-register w-100"
+                                >
+                                    Register
+                                </button>
+
+                            </form>
+
+                            <div class="text-center mt-4">
+
+                                Already have an account?
+
+                                <a href="/login" class="login-link">
+                                    Login
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("registerForm").addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const message = document.getElementById("messageBox");
+
+    try{
+    /*
+        const verifyResponse = await fetch("/api/verify-otp",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+
+                email:document.getElementById("email").value,
+
+                otp:document.getElementById("otp").value
+
+            })
+
+        });
+
+        const verifyData = await verifyResponse.json();
+
+        if(!verifyResponse.ok){
+
+            message.style.display="block";
+            message.className="alert alert-danger";
+            message.innerHTML=verifyData.message;
+            return;
+
+        } */
+
+        const response = await fetch("/api/register",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+
+                name:document.getElementById("name").value,
+
+                email:document.getElementById("email").value,
+
+                address:document.getElementById("address").value,
+
+                phone:document.getElementById("phone").value,
+
+                password:document.getElementById("password").value
+
+            })
+
+        });
+
+        const data = await response.json();
+
+        message.style.display="block";
+
+        if(response.ok){
+
+            message.className="alert alert-success";
+            message.innerHTML=data.message;
+
+            setTimeout(function(){
+
+                window.location.href="/login";
+
+            },1500);
+
+        }else{
+
+            message.className="alert alert-danger";
+            message.innerHTML=data.message;
+
+        }
+
+    }
+    catch(error){
+
+        console.log(error);
+
+        message.style.display="block";
+        message.className="alert alert-danger";
+        message.innerHTML="Unable to connect to server.";
+
+    }
+
+});
+
+function togglePassword()
+{
+    let password=document.getElementById("password");
+
+    if(password.type==="password")
+    {
+        password.type="text";
+    }
+    else
+    {
+        password.type="password";
+    }
+}
+/*  
+async function sendOTP()
+{
+    console.log("OTP Button Clicked");
+
+    const email=document.getElementById("email").value;
+
+    if(email.trim()==="")
+    {
+        alert("Please enter your email.");
+        return;
+    }
+
+    try{
+       console.log("Sending request to /api/send-otp");
+       
+       // const response=await fetch("/api/send-otp",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+
+                email:email
+
+            })
+
+        });
+
+        const data=await response.json();
+
+        if(response.ok)
+        {
+            alert(data.message);
+        }
+        else
+        {
+            alert(data.message);
+        }
+
+    }
+    catch(error)
+    {
+        console.log(error);
+        alert("Unable to send OTP.");
+    }
+}
+*/
+</script>
+
+{% endblock %}     

@@ -1,0 +1,197 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Order History{% endblock %}
+
+{% block body %}
+<style>
+    /* Swiggy Design System Tokens */
+    :root {
+        --swiggy-dark: #282c3f;
+        --swiggy-muted: #686b78;
+        --swiggy-border: #e9e9eb;
+        --swiggy-bg: #fff;
+        --swiggy-body-bg: #f4f4f5;
+        --swiggy-green: #48c479;
+    }
+
+    body {
+        background-color: var(--swiggy-body-bg) !important;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+        color: var(--swiggy-dark);
+    }
+
+    .order-container {
+        max-width: 900px;
+        margin-top: 50px !important;
+    }
+
+    /* Swiggy Clean Slate Header */
+    h2.fw-bold {
+        color: var(--swiggy-dark) !important;
+        font-weight: 800 !important;
+        font-size: 1.75rem !important;
+        letter-spacing: -0.5px;
+        margin-bottom: 25px !important;
+    }
+
+    /* Crisp Minimal Card Wrapper */
+    .card {
+        border-radius: 4px !important; /* Uniform sharp edge system */
+        border: none !important;
+        background: var(--swiggy-bg) !important;
+        box-shadow: 0 4px 20px rgba(40, 44, 63, 0.06) !important;
+    }
+
+    /* High-contrast Structured Table Elements */
+    .table {
+        color: var(--swiggy-dark) !important;
+        margin-bottom: 0 !important;
+    }
+
+    .table thead {
+        background-color: #fafafa !important;
+    }
+
+    .table thead th {
+        color: var(--swiggy-muted) !important;
+        text-transform: uppercase !important;
+        font-size: 0.75rem !important;
+        letter-spacing: 0.8px !important;
+        font-weight: 700 !important;
+        border-bottom: 2px solid var(--swiggy-border) !important;
+        padding: 16px 20px !important;
+    }
+
+    .table th, .table td {
+        vertical-align: middle !important;
+        padding: 18px 20px !important;
+        border-bottom: 1px solid var(--swiggy-border) !important;
+        font-size: 0.92rem !important;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f9f9fa !important;
+    }
+
+    /* Emphasizing Order IDs like an invoice summary */
+    .table tbody tr td:first-child {
+        font-weight: 700 !important;
+        color: var(--swiggy-dark);
+        letter-spacing: 0.3px;
+    }
+
+    /* Clean UI Overrides for Dynamic Status Badges */
+    .badge {
+        padding: 6px 12px !important;
+        border-radius: 3px !important;
+        font-weight: 700 !important;
+        font-size: 0.72rem !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        display: inline-block;
+        box-shadow: none !important;
+    }
+
+    /* Order Completed - Swiggy Rating Green Accent */
+    .bg-success {
+        background-color: var(--swiggy-green) !important;
+        color: #fff !important;
+    }
+
+    /* Order Pending / In-progress - Soft Warm Amber Tint */
+    .bg-warning {
+        background-color: #fff3e0 !important;
+        color: #e65100 !important;
+        border: 1px solid #ffe0b2 !important;
+    }
+    
+    /* Error / Warning Alert Box Custom Overrides */
+    .text-danger, .text-muted {
+        font-weight: 500;
+    }
+</style>
+
+<div class="container order-container mt-5">
+    <h2 class="mb-4 fw-bold">📦 Order History</h2>
+
+    <div class="card p-3">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Total Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+fetch('/api/orders')
+    .then(response => response.json())
+    .then(result => {
+
+        const orderBody = document.getElementById('orderBody');
+
+        if (result.status !== "success") {
+            orderBody.innerHTML =
+                '<tr><td colspan="4" class="text-center text-danger">' +
+                result.message +
+                '</td></tr>';
+            return;
+        }
+
+        if (result.orders.length === 0) {
+            orderBody.innerHTML =
+                '<tr><td colspan="4" class="text-center py-5 text-muted">' +
+                'No orders found.' +
+                '</td></tr>';
+            return;
+        }
+
+        let html = '';
+
+        result.orders.forEach(order => {
+
+            let statusClass = "bg-warning text-dark";
+
+            if (order.status === "Completed") {
+                statusClass = "bg-success";
+            }
+
+            html += `
+                <tr>
+                    <td>#${order.id}</td>
+                    <td>₹${order.total_amount}</td>
+                    <td>
+                        <span class="badge ${statusClass}">
+                            ${order.status}
+                        </span>
+                    </td>
+                    <td>${order.order_date}</td>
+                </tr>
+            `;
+        });
+
+        orderBody.innerHTML = html;
+    })
+    .catch(error => {
+
+        console.log(error);
+
+        document.getElementById("orderBody").innerHTML =
+            '<tr><td colspan="4" class="text-center text-danger">' +
+            'Failed to load orders.' +
+            '</td></tr>';
+
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Manage Hotels{% endblock %}
+
+{% block body %}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between mb-4">
+
+        <h2>Manage Hotels</h2>
+
+        <a href="{{ path('admin_hotels_new') }}"
+           class="btn btn-primary">
+            + Add Hotel
+        </a>
+
+    </div>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Rating</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for hotel in hotels %}
+
+            <tr>
+
+                <td>{{ hotel.id }}</td>
+
+                <td>{{ hotel.name }}</td>
+
+                <td>{{ hotel.address }}</td>
+
+                <td>{{ hotel.rating }}</td>
+
+                <td>
+
+                    <a href="{{ path('admin_hotels_edit',{id:hotel.id}) }}"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <button class="btn btn-danger btn-sm">
+                        Delete
+                    </button>
+
+                </td>
+
+            </tr>
+
+        {% else %}
+
+            <tr>
+
+                <td colspan="5" class="text-center">
+                    No Hotels Found
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Login{% endblock %}
+
+{% block body %}
+
+<style>
+
+body{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+.login-card{
+    margin-top:80px;
+    border:none;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+}
+
+.form-control{
+    border-radius:10px;
+}
+
+.btn-login{
+    width:100%;
+    border-radius:10px;
+    font-weight:bold;
+    padding:10px;
+}
+
+.register-link{
+    text-decoration:none;
+    font-weight:bold;
+}
+
+</style>
+
+<div class="container">
+
+<div class="row justify-content-center">
+
+<div class="col-md-5">
+
+<div class="card login-card">
+
+<div class="card-body p-5">
+
+<h2 class="text-center mb-4">
+Hotel Food Booking
+</h2>
+
+<form id="loginForm">
+
+<div class="mb-3">
+    <label>Email</label>
+    <input type="email" id="email" class="form-control" required>
+</div>
+
+<div class="mb-3">
+    <label>Password</label>
+    <input type="password" id="password" class="form-control" required>
+</div>
+
+<button type="submit" class="btn btn-success btn-login">
+    Login
+</button>
+
+</form>
+<div class="text-center mt-4">
+
+Don't have an account?
+
+<a href="/register" class="register-link">
+Register
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    try {
+
+        const response = await fetch("/api/login_check", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                email: document.getElementById("email").value,
+                password: document.getElementById("password").value
+
+            })
+
+        });
+
+        const data = await response.json();
+
+        console.log(data);
+
+        if (response.ok && data.token) {
+
+            localStorage.setItem("token", data.token);
+
+            alert("Login Successful");
+
+            localStorage.setItem("token", data.token);
+            window.location.href = "/home?token=" + data.token;
+
+        } else {
+
+            alert(data.message || "Invalid Email or Password");
+
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Unable to connect to server.");
+
+    }
+
+});
+
+</script>
+
+{% endblock %}
